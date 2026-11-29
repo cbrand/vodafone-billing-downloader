@@ -72,7 +72,7 @@ func (userInfo *UserInfo) GetAllContractIDs() []string {
 	ids := map[string]struct{}{}
 	for _, entry := range *userInfo {
 		for _, asset := range entry.UserAssets {
-			for _, id := range asset.ContractIDs() {
+			for _, id := range asset.InvoiceContractIDs() {
 				if id == "" {
 					continue
 				}
@@ -186,6 +186,27 @@ func (asset *UserAsset) ContractIDs() []string {
 	}
 
 	return ids
+}
+
+func (asset *UserAsset) InvoiceContractIDs() []string {
+	if !strings.EqualFold(asset.AssetType, "Broadband") {
+		return nil
+	}
+
+	ids := []string{}
+	if isCableCustomerURN(asset.ID) {
+		ids = append(ids, asset.ID)
+	}
+	for _, related := range asset.RelatedAsset {
+		if isCableCustomerURN(related.ID) {
+			ids = append(ids, related.ID)
+		}
+	}
+	return ids
+}
+
+func isCableCustomerURN(id string) bool {
+	return strings.HasPrefix(id, "urn:") && strings.Contains(id, ":cable:can:")
 }
 
 type RelatedAsset struct {
