@@ -23,6 +23,7 @@ var DumpToPaperlessCommand = &cli.Command{
 		FlagPaperlessPassword,
 		FlagPaperlessCorrespondent,
 		FlagPaperlessDocumentType,
+		FlagInvoicesOnly,
 	},
 	Action: func(c *cli.Context) error {
 		return DumpToPaperless(
@@ -37,6 +38,7 @@ var DumpToPaperlessCommand = &cli.Command{
 					Username: c.String(FlagPaperlessUsername.Name),
 					Password: c.String(FlagPaperlessPassword.Name),
 				},
+				InvoicesOnly: c.Bool(FlagInvoicesOnly.Name),
 			},
 		)
 	},
@@ -46,6 +48,7 @@ type PaperlessDumpConfig struct {
 	Config        *paperless.Config
 	Correspondent string
 	DocumentType  string
+	InvoicesOnly  bool
 }
 
 func DumpToPaperless(username string, password string, paperlessInfo *PaperlessDumpConfig) error {
@@ -71,12 +74,18 @@ func DumpToPaperless(username string, password string, paperlessInfo *PaperlessD
 	}
 
 	numDocuments := invoices.GetNumDocuments()
+	if paperlessInfo.InvoicesOnly {
+		numDocuments = countInvoiceDocuments(invoices, false)
+	}
 	fmt.Printf("Found %d documents\n", numDocuments)
 	progress := progressbar.Default(int64(numDocuments))
 
 	for customerID, invoiceList := range invoices.Data {
 		for _, invoice := range invoiceList.Invoices {
 			for _, document := range invoice.Documents {
+				if paperlessInfo.InvoicesOnly && !isInvoiceDocument(document) {
+					continue
+				}
 				documentData, err := document.Download(loginData)
 				if err != nil {
 					return err
