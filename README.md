@@ -20,6 +20,8 @@ _Generic Parameters_
 _Dump parameters_
 
 - `--directory`: The directory to store the invoices in. Can also be set with the `VODAFONE_DUMP_DIRECTORY` environment variable.
+- `--latest`: Download only the latest invoice instead of all invoices. `--latest-only` is also supported. Can also be set with the `VODAFONE_DUMP_LATEST` environment variable.
+- `--invoices-only`: Download only invoice documents and exclude call-detail records such as `detailedItems`. `--invoice-only` is also supported. Can also be set with the `VODAFONE_DUMP_INVOICES_ONLY` environment variable.
 
 _Paperless specific parameters_
 

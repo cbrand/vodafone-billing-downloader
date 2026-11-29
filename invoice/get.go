@@ -10,7 +10,7 @@ import (
 )
 
 const (
-	INVOICE_URL_TEMPLATE          = "https://api.vodafone.de/meinvodafone/v2/customer/urn:vf-de:cable:can:%s/invoice"
+	INVOICE_URL_TEMPLATE          = "https://api.vodafone.de/meinvodafone/v2/customer/%s/invoice"
 	INVOICE_DOCUMENT_URL_TEMPLATE = "https://api.vodafone.de/meinvodafone/v2/customer/%s/invoiceDocument/%s"
 )
 

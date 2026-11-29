@@ -18,6 +18,18 @@ var (
 		Usage:   "The directory to store the invoices in",
 		EnvVars: []string{"VODAFONE_DUMP_DIRECTORY"},
 	}
+	FlagLatest = &cli.BoolFlag{
+		Name:    "latest",
+		Aliases: []string{"latest-only"},
+		Usage:   "Download only the latest invoice",
+		EnvVars: []string{"VODAFONE_DUMP_LATEST"},
+	}
+	FlagInvoicesOnly = &cli.BoolFlag{
+		Name:    "invoices-only",
+		Aliases: []string{"invoice-only"},
+		Usage:   "Download only documents in the invoice category",
+		EnvVars: []string{"VODAFONE_DUMP_INVOICES_ONLY"},
+	}
 	FlagPaperlessURL = &cli.StringFlag{
 		Name:    "paperless-url",
 		Usage:   "The URL of the paperless instance to upload the invoices to",
